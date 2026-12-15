@@ -35,7 +35,7 @@ addEventListener("keyup", (keyEv)=> {
 // Alt + -> : seuraavaan huoneeseen siirtyminen välittömästi
 addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "ArrowRight") {
-        W.counter = W.roomInterval;
+        Wi.counter = Wi.roomInterval;
     }
 })
 
