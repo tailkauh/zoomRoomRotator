@@ -32,12 +32,14 @@ addEventListener("keyup", (keyEv)=> {
 })
 
 
+// TODO: ei toimi vielä
 // Alt + -> : seuraavaan huoneeseen siirtyminen välittömästi
-addEventListener("keyup", (keyEv)=> {
-    if (keyEv.altKey && keyEv.key === "ArrowRight") {
-        Wi.counter = Wi.roomInterval;
-    }
-})
+//addEventListener("keyup", (keyEv)=> {
+//    if (keyEv.altKey && keyEv.key === "ArrowRight") {
+//        Wi.counter = Wi.roomInterval;
+//    }
+//})
+
 
 
 
