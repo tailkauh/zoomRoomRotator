@@ -23,12 +23,22 @@ Wi.excludeRooms = [];
 Wi.start = start;
 Wi.joinRoom = joinRoom;
 
+
 // pausen käyttäminen painamalla Alt+k
 addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "k") {
         Wi.pause = !Wi.pause;
     }
 })
+
+
+// seuraavaan huoneeseen siirtyminen välittömästi
+document.getElementById("webclient").contentWindow.addEventListener("keyup", (keyEv)=> {
+    if (keyEv.altKey && keyEv.key === "ArrowRight") {
+        W.counter = W.roomInterval;
+    }
+})
+
 
 
 /**
