@@ -24,7 +24,7 @@ Wi.start = start;
 Wi.joinRoom = joinRoom;
 
 // pausen käyttäminen painamalla Alt+k
-document.getElementById("webclient").contentWindow.addEventListener("keyup", (keyEv)=> {
+addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "k") {
         Wi.pause = !Wi.pause;
     }
@@ -82,8 +82,8 @@ function joinRoom(roomNumber) {
     const timeout = 10;
     const wcDoc = Wi.document.getElementById("webclient").contentDocument;
     const clickSequence = [
-        "#moreButton button",
-        "a[aria-label=\"Breakout Rooms\"]",
+        ".moreButton button",
+        "button[aria-label=\"Breakout Rooms\"]",
         "div[aria-label^=\"Room "+ roomNumber + ":\"] button",
         "div.confirm-tip button"
     ]
