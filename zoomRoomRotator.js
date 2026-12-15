@@ -33,7 +33,7 @@ addEventListener("keyup", (keyEv)=> {
 
 
 // seuraavaan huoneeseen siirtyminen välittömästi
-document.getElementById("webclient").contentWindow.addEventListener("keyup", (keyEv)=> {
+addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "ArrowRight") {
         W.counter = W.roomInterval;
     }
