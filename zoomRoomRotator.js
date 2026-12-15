@@ -32,13 +32,12 @@ addEventListener("keyup", (keyEv)=> {
 })
 
 
-// TODO: ei toimi vielä
 // Alt + -> : seuraavaan huoneeseen siirtyminen välittömästi
-//addEventListener("keyup", (keyEv)=> {
-//    if (keyEv.altKey && keyEv.key === "ArrowRight") {
-//        Wi.counter = Wi.roomInterval;
-//    }
-//})
+addEventListener("keyup", (keyEv)=> {
+    if (keyEv.altKey && keyEv.key === "ArrowRight") {
+        Wi.counter = Wi.roomInterval;
+    }
+})
 
 
 
@@ -51,9 +50,9 @@ addEventListener("keyup", (keyEv)=> {
  */
 function start(firstRoom, lastRoom, exclude = []) {
     // Alustetaan kiertämiseen liittyvät tiedot
-    let counter = 0;
     let roomSequence = generateSequence(firstRoom, lastRoom, exclude);
     let currentRoom = roomSequence.shift();
+    Wi.counter = 0;
     Wi.firstRoom = firstRoom;
     Wi.lastRoom = lastRoom;
     Wi.pause = false;
@@ -61,22 +60,23 @@ function start(firstRoom, lastRoom, exclude = []) {
 
     // sekunnin välein suoritettava funktio, joka tutkii onko aika vaihtaa huonetta
     const countdown = () => {
-        if (Wi.pause) {
-            Wi.console.log("timer: paused at " + (Wi.roomInterval-counter) + " s");
-            return;
-        }
-
-        counter++;
-        console.log("timer: " + (Wi.roomInterval - counter) + "s");
-        if (counter >= Wi.roomInterval) {
+         if (Wi.counter >= Wi.roomInterval) {
 
             if (roomSequence.length === 0) {
                 roomSequence = generateSequence(firstRoom, lastRoom, Wi.excludeRooms);
             }
             currentRoom = roomSequence.shift();
             joinRoom(currentRoom);
-            counter = 0;
+            Wi.counter = 0;
         }
+        
+        if (Wi.pause) {
+            Wi.console.log("timer: paused at " + (Wi.roomInterval-Wi.counter) + " s");
+            return;
+        }
+
+        Wi.counter++;
+        console.log("timer: " + (Wi.roomInterval - Wi.counter) + "s");
     }
 
     // ajastetun kiertämisen aloitus
