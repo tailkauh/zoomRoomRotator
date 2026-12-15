@@ -82,7 +82,7 @@ function joinRoom(roomNumber) {
     const timeout = 10;
     const wcDoc = Wi.document;
     const clickSequence = [
-        ".moreButton button",
+        ".more-button button",
         "button[aria-label=\"Breakout Rooms\"]",
         "div[aria-label^=\"Room "+ roomNumber + ":\"] button",
         "div.confirm-tip button"
@@ -91,7 +91,13 @@ function joinRoom(roomNumber) {
     const clicker = () => {
         if (clickSequence.length == 0) return;
         const nextBtn = clickSequence.shift();
-        wcDoc.querySelector(nextBtn).click();
+        try {
+            
+            wcDoc.querySelector(nextBtn).click();
+        } catch (error) {
+            console.error(error);
+            console.log(nextBtn);
+        }
         setTimeout(clicker, timeout);
     }
 
