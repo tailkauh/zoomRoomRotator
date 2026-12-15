@@ -15,7 +15,7 @@ console.log("hello", document.URL);
 const Wi = document.defaultView;
 Wi.firstRoom;
 Wi.lastRoom;
-Wi.roomInterval = 10;
+Wi.roomInterval = 30;
 Wi.pause = false;
 Wi.intervalId;
 Wi.excludeRooms = [];
