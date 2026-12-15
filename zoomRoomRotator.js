@@ -12,21 +12,21 @@
 console.log("hello", document.URL);
 
 // Viite pääikkunaan ja välitetään asioita pääikkunan konsolin kautta käytettäväksi
-const W = document.defaultView;
-W.firstRoom;
-W.lastRoom;
-W.roomInterval = 10;
-W.pause = false;
-W.intervalId;
-W.excludeRooms = [];
+const Wi = document.defaultView;
+Wi.firstRoom;
+Wi.lastRoom;
+Wi.roomInterval = 10;
+Wi.pause = false;
+Wi.intervalId;
+Wi.excludeRooms = [];
 
-W.start = start;
-W.joinRoom = joinRoom;
+Wi.start = start;
+Wi.joinRoom = joinRoom;
 
 // pausen käyttäminen painamalla Alt+k
 document.getElementById("webclient").contentWindow.addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "k") {
-        W.pause = !W.pause;
+        Wi.pause = !Wi.pause;
     }
 })
 
@@ -42,24 +42,24 @@ function start(firstRoom, lastRoom, exclude = []) {
     let counter = 0;
     let roomSequence = generateSequence(firstRoom, lastRoom, exclude);
     let currentRoom = roomSequence.shift();
-    W.firstRoom = firstRoom;
-    W.lastRoom = lastRoom;
-    W.pause = false;
-    W.excludeRooms = exclude;
+    Wi.firstRoom = firstRoom;
+    Wi.lastRoom = lastRoom;
+    Wi.pause = false;
+    Wi.excludeRooms = exclude;
 
     // sekunnin välein suoritettava funktio, joka tutkii onko aika vaihtaa huonetta
     const countdown = () => {
-        if (W.pause) {
-            W.console.log("timer: paused at " + (W.roomInterval-counter) + " s");
+        if (Wi.pause) {
+            Wi.console.log("timer: paused at " + (Wi.roomInterval-counter) + " s");
             return;
         }
 
         counter++;
-        console.log("timer: " + (W.roomInterval - counter) + "s");
-        if (counter >= W.roomInterval) {
+        console.log("timer: " + (Wi.roomInterval - counter) + "s");
+        if (counter >= Wi.roomInterval) {
 
             if (roomSequence.length === 0) {
-                roomSequence = generateSequence(firstRoom, lastRoom, W.excludeRooms);
+                roomSequence = generateSequence(firstRoom, lastRoom, Wi.excludeRooms);
             }
             currentRoom = roomSequence.shift();
             joinRoom(currentRoom);
@@ -68,8 +68,8 @@ function start(firstRoom, lastRoom, exclude = []) {
     }
 
     // ajastetun kiertämisen aloitus
-    clearInterval(W.intervalId);
-    W.intervalId = setInterval(countdown, 1000);
+    clearInterval(Wi.intervalId);
+    Wi.intervalId = setInterval(countdown, 1000);
     joinRoom(firstRoom);
 }
 
@@ -80,7 +80,7 @@ function start(firstRoom, lastRoom, exclude = []) {
  */
 function joinRoom(roomNumber) {
     const timeout = 10;
-    const wcDoc = W.document.getElementById("webclient").contentDocument;
+    const wcDoc = Wi.document.getElementById("webclient").contentDocument;
     const clickSequence = [
         "#moreButton button",
         "a[aria-label=\"Breakout Rooms\"]",
