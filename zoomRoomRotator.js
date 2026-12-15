@@ -24,7 +24,7 @@ Wi.start = start;
 Wi.joinRoom = joinRoom;
 
 
-// pausen käyttäminen painamalla Alt+k
+// Alt + k : pause
 addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "k") {
         Wi.pause = !Wi.pause;
@@ -32,7 +32,7 @@ addEventListener("keyup", (keyEv)=> {
 })
 
 
-// seuraavaan huoneeseen siirtyminen välittömästi
+// Alt + -> : seuraavaan huoneeseen siirtyminen välittömästi
 addEventListener("keyup", (keyEv)=> {
     if (keyEv.altKey && keyEv.key === "ArrowRight") {
         W.counter = W.roomInterval;
