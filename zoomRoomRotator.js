@@ -80,7 +80,7 @@ function start(firstRoom, lastRoom, exclude = []) {
  */
 function joinRoom(roomNumber) {
     const timeout = 10;
-    const wcDoc = Wi.document.getElementById("webclient").contentDocument;
+    const wcDoc = Wi.document;
     const clickSequence = [
         ".moreButton button",
         "button[aria-label=\"Breakout Rooms\"]",
